@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="plugin" group="system" method="upgrade">
+	<name>plg_system_contactquota</name>
+	<license>GNU General Public License version 2 or later</license>
+	<version>7.0.0</version>
+	<description>PLG_SYSTEM_CONTACTQUOTA_XML_DESCRIPTION</description>
+	<namespace path="src">Joomla\Plugin\System\ContactQuota</namespace>
+	<files>
+		<folder plugin="contactquota">services</folder>
+		<folder>src</folder>
+	</files>
+	<languages>
+		<language tag="en-GB">language/en-GB/plg_system_contactquota.ini</language>
+		<language tag="en-GB">language/en-GB/plg_system_contactquota.sys.ini</language>
+	</languages>
+	<config>
+		<fields name="params">
+			<fieldset name="basic">
+				<field name="limit" type="number" label="PLG_SYSTEM_CONTACTQUOTA_COUNT" min="1" max="1000" default="5" filter="integer" />
+			</fieldset>
+		</fields>
+	</config>
+</extension>
