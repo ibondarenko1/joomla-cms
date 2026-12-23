@@ -268,6 +268,7 @@ INSERT INTO "#__extensions" ("package_id", "name", "type", "element", "folder", 
 (0, 'plg_authentication_cookie', 'plugin', 'cookie', 'authentication', 0, 1, 1, 0, 1, '', '', '', 1, 0),
 (0, 'plg_authentication_joomla', 'plugin', 'joomla', 'authentication', 0, 1, 1, 1, 1, '', '', '', 2, 0),
 (0, 'plg_authentication_ldap', 'plugin', 'ldap', 'authentication', 0, 0, 1, 0, 1, '', '{"host":"","port":"389","use_ldapV3":"0","negotiate_tls":"0","no_referrals":"0","auth_method":"bind","base_dn":"","search_string":"","users_dn":"","username":"admin","password":"bobby7","ldap_fullname":"fullName","ldap_email":"mail","ldap_uid":"uid"}', '', 3, 0),
+(0, 'plg_authentication_ratelimit', 'plugin', 'ratelimit', 'authentication', 0, 0, 1, 0, 1, '', '{"account_limit":5,"address_limit":25,"interval":15}', '', 4, 0),
 (0, 'plg_behaviour_compat7', 'plugin', 'compat7', 'behaviour', 0, 0, 1, 0, 1, '', '{"classes_aliases":"0","legacy_classes":"1","removed_asset":"1"}', '', 1, 0),
 (0, 'plg_behaviour_taggable', 'plugin', 'taggable', 'behaviour', 0, 1, 1, 0, 1, '', '{}', '', 2, 0),
 (0, 'plg_behaviour_versionable', 'plugin', 'versionable', 'behaviour', 0, 1, 1, 0, 1, '', '{}', '', 3, 0),
@@ -739,6 +740,22 @@ INSERT INTO "#__modules_menu" ("moduleid", "menuid") VALUES
 (107, 0),
 (108, 0),
 (109, 0);
+
+--
+-- Table structure for table `#__rate_limits`
+--
+
+CREATE TABLE IF NOT EXISTS "#__rate_limits" (
+  "id" character(64) NOT NULL,
+  "state" text NOT NULL,
+  "expires" bigint NOT NULL,
+  PRIMARY KEY ("id")
+);
+CREATE INDEX "#__rate_limits_idx_expires" ON "#__rate_limits" ("expires");
+
+COMMENT ON COLUMN "#__rate_limits"."id" IS 'Hash of the action and the source';
+COMMENT ON COLUMN "#__rate_limits"."state" IS 'State of the Symfony limiter';
+COMMENT ON COLUMN "#__rate_limits"."expires" IS 'Unix time';
 
 --
 -- Table structure for table `#__schemas`

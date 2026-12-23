@@ -169,6 +169,7 @@ class ExtensionHelper
         ['plugin', 'cookie', 'authentication', 0],
         ['plugin', 'joomla', 'authentication', 0],
         ['plugin', 'ldap', 'authentication', 0],
+        ['plugin', 'ratelimit', 'authentication', 0],
 
         // Core plugin extensions - behaviour
         ['plugin', 'compat7', 'behaviour', 0],

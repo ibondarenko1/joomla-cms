@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="plugin" group="authentication" method="upgrade">
+	<name>plg_authentication_ratelimit</name>
+	<author>Joomla! Project</author>
+	<creationDate>2026-12</creationDate>
+	<copyright>(C) 2026 Open Source Matters, Inc.</copyright>
+	<license>GNU General Public License version 2 or later; see LICENSE.txt</license>
+	<authorEmail>admin@joomla.org</authorEmail>
+	<authorUrl>www.joomla.org</authorUrl>
+	<version>__DEPLOY_VERSION__</version>
+	<description>PLG_AUTHENTICATION_RATELIMIT_XML_DESCRIPTION</description>
+	<namespace path="src">Joomla\Plugin\Authentication\RateLimit</namespace>
+	<files>
+		<folder plugin="ratelimit">services</folder>
+		<folder>src</folder>
+	</files>
+	<languages>
+		<language tag="en-GB">language/en-GB/plg_authentication_ratelimit.ini</language>
+		<language tag="en-GB">language/en-GB/plg_authentication_ratelimit.sys.ini</language>
+	</languages>
+	<config>
+		<fields name="params">
+			<fieldset name="basic">
+				<field
+					name="account_limit"
+					type="number"
+					label="PLG_AUTHENTICATION_RATELIMIT_FIELD_ACCOUNT_LIMIT_LABEL"
+					description="PLG_AUTHENTICATION_RATELIMIT_FIELD_ACCOUNT_LIMIT_DESC"
+					default="5"
+					min="1"
+					max="1000"
+					filter="integer"
+					validate="number"
+					required="true"
+				/>
+
+				<field
+					name="address_limit"
+					type="number"
+					label="PLG_AUTHENTICATION_RATELIMIT_FIELD_ADDRESS_LIMIT_LABEL"
+					description="PLG_AUTHENTICATION_RATELIMIT_FIELD_ADDRESS_LIMIT_DESC"
+					default="25"
+					min="1"
+					max="10000"
+					filter="integer"
+					validate="number"
+					required="true"
+				/>
+
+				<field
+					name="interval"
+					type="number"
+					label="PLG_AUTHENTICATION_RATELIMIT_FIELD_INTERVAL_LABEL"
+					default="15"
+					min="1"
+					max="1440"
+					filter="integer"
+					validate="number"
+					required="true"
+				/>
+			</fieldset>
+		</fields>
+	</config>
+</extension>
